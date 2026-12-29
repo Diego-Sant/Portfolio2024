@@ -23,7 +23,7 @@ const projects = [
       {name: "JavaScript"}, {name: "Node JS"}, {name: "HTML"}, {name: "CSS"},
       {name: "Desenvolvimento de API"}, {name: "Vercel"}
     ],
-    image: "/projects/Backlog2027.png",
+    image: "/projects/Backlog2027-site.png",
     live: "https://backlog2027.vercel.app/"
   },
   {
