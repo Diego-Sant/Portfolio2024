@@ -32,11 +32,11 @@ const projects = [
     description: "Uma plataforma segura para armazenamento em nuvem, que permite aos usuários organizar, compartilhar e acessar seus arquivos de qualquer lugar. Com um foco em simplicidade e proteção, oferece uma experiência prática e acessível.",
     stack: [
       {name: "React"}, {name: "TypeScript"}, {name: "NextJS"},
-      {name: "TailwindCSS"}, {name: "Photoshop"}, {name: "Appwrite"},
+      {name: "TailwindCSS"}, {name: "Photoshop"}, {name: "Vercel Blob"},
       {name: "Shadcn UI"}, {name: "Figma"}, {name: "Git"}
     ],
     image: "/projects/Nimbus.png",
-    live: "https://nimbus-storage.vercel.app/",
+    live: "https://nimbus-nuvem.vercel.app/",
     github: "https://github.com/Diego-Sant/Nimbus"
   },
   {
