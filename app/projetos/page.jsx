@@ -17,6 +17,17 @@ import SliderButtons from "@/components/SliderButtons";
 const projects = [
   {
     category: "Full-Stack",
+    title: "Backlog 2027",
+    description: "Um site para organizar minha fila de platinas. Os jogos ficam numa tabela por dificuldade e horas, arrumada arrastando e soltando, com capas e dados buscados automaticamente. Os já platinados vão para uma estante de action figures com iluminação 3D.",
+    stack: [
+      {name: "JavaScript"}, {name: "Node JS"}, {name: "HTML"}, {name: "CSS"},
+      {name: "Desenvolvimento de API"}, {name: "Vercel"}
+    ],
+    image: "/projects/Backlog2027.png",
+    live: "https://backlog2027.vercel.app/"
+  },
+  {
+    category: "Full-Stack",
     title: "Nimbus",
     description: "Uma plataforma segura para armazenamento em nuvem, que permite aos usuários organizar, compartilhar e acessar seus arquivos de qualquer lugar. Com um foco em simplicidade e proteção, oferece uma experiência prática e acessível.",
     stack: [
@@ -342,7 +353,7 @@ const Projects = () => {
                   </TooltipProvider>
                 </Link>
 
-                <Link href={project.github} target="_blank">
+                {project.github && (<Link href={project.github} target="_blank">
                   <TooltipProvider delayDuration={100}>
                     <Tooltip>
                     <TooltipTrigger className="w-[70px] h-[70px] rounded-full
@@ -354,7 +365,7 @@ const Projects = () => {
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
-                </Link>
+                </Link>)}
               </div>
 
             </div>
