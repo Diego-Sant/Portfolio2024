@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
+import { useHiddenProjects } from "@/components/HiddenProjects";
+
 import Link from "next/link";
 import Image from "next/image";
 
@@ -14,7 +16,7 @@ import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@radix-ui/react-tooltip";
 import SliderButtons from "@/components/SliderButtons";
 
-const projects = [
+const allProjects = [
   {
     category: "Full-Stack",
     title: "Backlog 2027",
@@ -234,7 +236,7 @@ const projects = [
       {name: "Git"}
     ],
     image: "/projects/WeatherWebsite.png",
-    live: "https://weatherwebsitefinder.netlify.app/",
+    live: "https://weatherwebsitefinder.vercel.app/",
     github: "https://github.com/Diego-Sant/WeatherWebSite"
   },
   {
@@ -285,12 +287,13 @@ const projects = [
     live: "https://guessthecomputernumbergame.netlify.app/",
     github: "https://github.com/Diego-Sant/GuessTheNumber"
   },
-].map((project, index) => ({
-  ...project,
-  num: String(index + 1).padStart(2, '0')
-}));
+];
 
 const Projects = () => {
+  const hidden = useHiddenProjects();
+  const projects = allProjects
+    .filter((project) => !hidden.includes(project.live))
+    .map((project, index) => ({ ...project, num: String(index + 1).padStart(2, "0") }));
   const [project, setProject] = useState(projects[0]);
 
   const handleSlideChange = (swiper) => {
